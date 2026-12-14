@@ -19,7 +19,7 @@ a{color:inherit}
 .gold{color:var(--gold)}
 
 /* Header / Hero */
-.hero{text-align:center;padding:34px 0 34px}
+.hero{text-align:center;padding:112px 0 34px}
 .logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:1px solid var(--line)}
 .eyebrow{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:800;margin-bottom:16px}
 .h1{font-size:clamp(1.55rem,3.6vw,2.35rem);font-weight:800;line-height:1.22;letter-spacing:-.03em;max-width:900px;margin:0 auto 18px}
@@ -65,7 +65,10 @@ a{color:inherit}
 .case h3 strong{color:var(--gold);font-weight:800}
 .yt{position:relative;aspect-ratio:16/9;background:#111;border-radius:6px;overflow:hidden}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.case-feat{max-width:780px;margin:0 auto 44px}
+.case-feat{max-width:860px;margin:0 auto 48px}
+.case-feat h3{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:700}
+.case-name{text-align:center;margin-top:12px;font-weight:700}
+.case-name span{color:var(--gold)}
 .tfm{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto}
 .tfm figure{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .tfm img{width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -87,14 +90,37 @@ footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-
   .calendly-inline-widget{height:1000px}
   .btn{padding:15px 20px}
 }
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-l{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;flex-shrink:0}
+.nav-txt{display:flex;flex-direction:column;line-height:1.2}
+.nav-name{font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:-.035em}
+.nav-sub{font-size:.58rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:640px){nav{padding:0 18px}.nav-name{font-size:.9rem}.nav-sub{display:none}}
+.flist{max-width:760px;margin:0 auto}
+.fitem{border-bottom:1px solid rgba(255,255,255,.08)}
+.fbtn{width:100%;background:none;border:none;color:#fff;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;letter-spacing:-.02em;text-align:left;padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color .2s}
+.fbtn:hover{color:var(--gold)}
+.farr{flex-shrink:0;color:var(--gold);transition:transform .3s;font-size:.9rem}
+.fitem.open .farr{transform:rotate(180deg)}
+.fbody{overflow:hidden;max-height:0;transition:max-height .4s ease}
+.fitem.open .fbody{max-height:600px}
+.fbody p{font-size:.93rem;color:var(--muted);line-height:1.7;padding-bottom:22px}
+.fbody p strong{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
 
+<nav>
+  <a class="nav-l" href="#">
+    <img class="nav-logo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="OPC Logo">
+    <span class="nav-txt"><span class="nav-name">Leon Herzog</span><span class="nav-sub">Olympus Performance Coaching</span></span>
+  </a>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="Olympus Performance Coaching">
-    <p class="eyebrow">Für ambitionierte, vielbeschäftigte Männer</p>
     <h1 class="h1">Wie du als Vielbeschäftigter in <em>Bestform</em> kommst, mental auf <em>Höchstleistung</em> läufst und dein Konto davon sogar noch profitiert</h1>
     <p class="sub">Sodass du dich auf deine Arbeit konzentrierst und trotzdem das Maximum aus dir rausholst</p>
     <a href="#termin" class="btn">Ich bin bereit für meine Transformation</a>
@@ -118,7 +144,7 @@ footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-
 </section>
 
 <!-- SCHRITT 2: TERMIN -->
-<section class="step" id="termin" style="margin-top:14px">
+<section class="step" id="termin" style="margin-top:14px;scroll-margin-top:80px">
   <div class="wrap narrow">
     <div class="stepbar">Schritt 2: Buch dir dein kostenloses Gespräch</div>
     <div class="cal">
@@ -156,14 +182,15 @@ footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-
     <h2 class="h2">Ergebnisse meiner <em>Kunden</em></h2>
 
     <div class="case case-feat">
-      <h3>Elias: Statt 8 Stunden <strong>jetzt 2</strong> – nach 8 Wochen</h3>
-      <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/Ef6yuCAAwxk?rel=0&amp;modestbranding=1" title="Elias nach 8 Wochen" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <h3>In 2 Wochen <strong>mehr Fortschritt als in 6 Monaten davor</strong></h3>
+      <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/p7EGmni1VsY?rel=0&amp;modestbranding=1" title="Julian Gartner" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <p class="case-name">Julian Gartner · <span>Founder von AutoDM</span></p>
     </div>
 
     <div class="grid2">
       <div class="case">
-        <h3>Julian Gartner, <strong>Founder von AutoDM</strong></h3>
-        <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/p7EGmni1VsY?rel=0&amp;modestbranding=1" title="Julian Gartner" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <h3>Elias: Statt 8 Stunden <strong>jetzt 2</strong> – nach 8 Wochen</h3>
+        <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/Ef6yuCAAwxk?rel=0&amp;modestbranding=1" title="Elias nach 8 Wochen" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
       </div>
       <div class="case">
         <h3>Kunden-Testimonial: <strong>Ergebnis nach 5 Monaten</strong></h3>
@@ -198,6 +225,23 @@ footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-
   </div>
 </section>
 
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Deine <em>Fragen</em> – beantwortet</h2>
+    <div class="flist">
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Schaffe ich das wirklich neben meiner Arbeit?<span class="farr">↓</span></button><div class="fbody"><p><strong>Das System ist für Unternehmer und Vielbeschäftigte mit 8–16 Stunden Workload gebaut.</strong> Ernährung und Training fügen sich in deinen Alltag ein. Wer das System befolgt, spart Zeit, weil er aufhört herumzuprobieren.</p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Ist das wieder nur ein Programm von der Stange?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Dein System wird <strong>exakt auf deinen Kalender, dein Ziel und deinen Körpertyp abgestimmt</strong>. Dazu täglicher 1:1-Support direkt von mir – kein Team, kein Bot, keine Automation.</p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Wie schnell sehe ich Ergebnisse?<span class="farr">↓</span></button><div class="fbody"><p>Meine Kunden berichten oft schon <strong>nach 2 Wochen von deutlich mehr Fokus und Energie</strong>. Erste sichtbare Veränderungen am Körper kommen nach 4–6 Wochen.</p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Was kostet das Coaching?<span class="farr">↓</span></button><div class="fbody"><p>Die Investition besprechen wir im Gespräch, wenn klar ist, ob und wie ich dir helfen kann. <strong>Das Gespräch selbst ist komplett kostenlos und unverbindlich.</strong></p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Gibt es eine Garantie?<span class="farr">↓</span></button><div class="fbody"><p>Ja. Wenn du nach 6 Monaten keine klar sichtbare Transformation erreicht hast, <strong>arbeiten wir kostenlos weiter</strong>, bis du sie erreichst.</p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Brauche ich ein Gym oder Equipment?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Ich baue dir ein System, das zu deiner Situation passt – Gym, zuhause, Hotel oder Park.</p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Was passiert im kostenlosen Gespräch?<span class="farr">↓</span></button><div class="fbody"><p>Wir schauen, wo du stehst, was dich bisher aufgehalten hat und was dein schnellster Weg zum Ziel ist. <strong>Du gehst mit 1–2 konkreten Inputs raus – egal, ob wir zusammenarbeiten oder nicht.</strong></p></div></div>
+      <div class="fitem"><button class="fbtn" onclick="fq(this)">Warum Leon und nicht ein anderer Coach?<span class="farr">↓</span></button><div class="fbody"><p>Weil ich jeden Kunden selbst betreue. <strong>Wenn du mir schreibst, schreibst du mit mir – nicht mit einem Team oder einem Bot.</strong> Und weil ich das System selbst durchlaufen habe, bevor ich es anderen beibringe.</p></div></div>
+    </div>
+    <div class="cta-row"><a href="#termin" class="btn">Ich bin bereit für meine Transformation</a></div>
+  </div>
+</section>
+
 <footer>
   <div>© 2026 Leon Herzog · Olympus Performance Coaching</div>
   <div style="margin-top:10px"><a href="impressum.html" target="_blank">Impressum</a><a href="datenschutz.html" target="_blank">Datenschutz</a><a href="https://instagram.com/leonherzog.de" target="_blank" rel="noopener">Instagram</a></div>
@@ -205,6 +249,7 @@ footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-
 </footer>
 
 <script>
+function fq(btn){var it=btn.closest('.fitem'),op=it.classList.contains('open');document.querySelectorAll('.fitem').forEach(function(i){i.classList.remove('open')});if(!op)it.classList.add('open');}
 (function(){
   var v=document.getElementById('vsl'), u=document.getElementById('unmute');
   function sound(){ v.muted=false; v.currentTime=0; v.controls=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); u.style.display='none'; }

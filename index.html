@@ -6,107 +6,127 @@
 <title>Olympus Performance Coaching – Leon Herzog</title>
 <meta name="description" content="Wie du als Vielbeschäftigter in Bestform kommst, mental auf Höchstleistung läufst und dein Konto davon sogar noch profitiert.">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/inter-latin-wght-normal.woff2) format('woff2');}
-:root{--gold:#fbd061;--gold-d:#c8920a;--bg:#000;--card:#111;--line:rgba(251,208,97,.35);--muted:#9a9a9a;--r:16px}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/InstrumentSerif-Italic.ttf) format('truetype');}
+/* Brand: Schwarz + Metallic-Gold, Inter + Instrument Serif Italic */
+:root{--g1:#F6E3A8;--g2:#D9AE5C;--g3:#B0833A;--gold:#E6C47E;--grad:linear-gradient(180deg,#F6E3A8 0%,#D9AE5C 55%,#B0833A 100%);--gradx:linear-gradient(100deg,#B0833A 0%,#E9CB86 35%,#F6E3A8 50%,#D9AE5C 70%,#B0833A 100%);--bg:#070707;--card:#101010;--line:rgba(230,196,126,.22);--line2:rgba(230,196,126,.45);--muted:rgba(255,255,255,.58);--r:20px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;line-height:1.5;letter-spacing:-.02em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;line-height:1.5;letter-spacing:-.02em;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 520px at 50% -120px,rgba(217,174,92,.13),transparent 70%)}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.narrow{max-width:880px;margin:0 auto}
-.gold{color:var(--gold)}
+.narrow{max-width:900px;margin:0 auto}
+.gold,.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.caps{font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.rule{width:56px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--g2),transparent)}
 
 /* Header / Hero */
-.hero{text-align:center;padding:112px 0 34px}
-.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:1px solid var(--line)}
-.eyebrow{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:800;margin-bottom:16px}
-.h1{font-size:clamp(1.55rem,3.6vw,2.35rem);font-weight:800;line-height:1.22;letter-spacing:-.03em;max-width:900px;margin:0 auto 18px}
-.h1 em{font-style:normal;color:var(--gold)}
-.sub{font-size:clamp(1rem,2.1vw,1.3rem);font-weight:700;color:var(--gold);max-width:820px;margin:0 auto 26px;line-height:1.35}
-.btn{display:inline-block;background:var(--gold);color:#000;text-decoration:none;font-weight:800;font-size:clamp(.88rem,1.8vw,1.05rem);letter-spacing:.01em;text-transform:uppercase;padding:16px 28px;border-radius:12px;box-shadow:0 8px 30px rgba(251,208,97,.25);transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(251,208,97,.38)}
+.hero{text-align:center;padding:150px 0 46px}
+.hero .caps{margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px}
+.hero .caps:before,.hero .caps:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--g2))}
+.hero .caps:after{transform:scaleX(-1)}
+.h1{font-size:clamp(1.7rem,4vw,2.75rem);font-weight:800;line-height:1.16;letter-spacing:-.035em;max-width:940px;margin:0 auto 22px}
+.h1 em,.h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.18em;line-height:1;padding-right:.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(1rem,2vw,1.22rem);font-weight:500;color:rgba(255,255,255,.72);max-width:720px;margin:0 auto 34px;line-height:1.5}
+.btn{display:inline-block;background:var(--gradx);background-size:200% 100%;background-position:30% 0;color:#141108;text-decoration:none;font-weight:800;font-size:clamp(.84rem,1.7vw,.98rem);letter-spacing:.06em;text-transform:uppercase;padding:18px 34px;border-radius:999px;
+  box-shadow:0 0 0 1px rgba(246,227,168,.35) inset,0 10px 34px rgba(217,174,92,.28);transition:transform .2s ease,box-shadow .2s ease,background-position .6s ease}
+.btn:hover{transform:translateY(-2px);background-position:85% 0;box-shadow:0 0 0 1px rgba(246,227,168,.5) inset,0 16px 44px rgba(217,174,92,.4)}
 
-/* Step bars */
-.stepbar{background:var(--gold);color:#000;text-align:center;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.7rem);padding:10px 16px;letter-spacing:-.02em}
-.step{margin-top:10px}
+/* Schritt-Leisten */
+.step{margin-top:14px}
+.stepbar{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;font-weight:700;font-size:clamp(1.02rem,2.3vw,1.45rem);letter-spacing:-.025em;padding:0 16px 18px}
+.stepn{display:inline-block;background:var(--grad);color:#141108;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
 
 /* Video */
-.vbox{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vbox{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:var(--r);border:1px solid var(--line2);box-shadow:0 0 60px rgba(217,174,92,.10),0 30px 80px rgba(0,0,0,.6)}
 .vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .unmute{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;z-index:3}
-.unmute-in{background:rgba(251,208,97,.82);color:#fff;border-radius:22px;padding:clamp(16px,3vw,34px) clamp(22px,5vw,60px);text-align:center;box-shadow:0 0 0 10px rgba(251,208,97,.25);font-weight:800;font-size:clamp(1rem,2.6vw,1.9rem);line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.35);animation:pulse 2s infinite}
-.unmute-in svg{width:clamp(40px,7vw,76px);height:auto;display:block;margin:0 auto 10px}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 8px rgba(251,208,97,.22)}50%{box-shadow:0 0 0 16px rgba(251,208,97,.08)}}
+.unmute-in{background:rgba(8,8,8,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid var(--line2);border-radius:22px;padding:clamp(16px,3vw,30px) clamp(22px,5vw,54px);text-align:center;font-weight:700;font-size:clamp(.98rem,2.3vw,1.6rem);line-height:1.3;animation:pulse 2.2s infinite}
+.unmute-in svg{width:clamp(38px,6vw,64px);height:auto;display:block;margin:0 auto 12px}
+.unmute-in svg path{fill:var(--g2)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px rgba(217,174,92,.18)}50%{box-shadow:0 0 0 16px rgba(217,174,92,.04)}}
 
 /* Calendly */
-.cal{background:#000;min-height:700px}
+.cal{background:#000;min-height:700px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
 .calendly-inline-widget{min-width:320px;height:720px}
 .cal-fallback{text-align:center;padding:16px 0 0;font-size:.85rem;color:var(--muted)}
 .cal-fallback a{color:var(--gold)}
 
-/* Section */
-.sec{padding:72px 0 0}
-.h2{text-align:center;font-size:clamp(1.45rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-.03em;margin-bottom:34px;line-height:1.2}
-.h2 em{font-style:normal;color:var(--gold)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.get{text-align:center;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:30px 22px}
-.get-ic{width:54px;height:54px;border-radius:14px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:rgba(251,208,97,.1);border:1px solid var(--line)}
-.get-ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.get p{font-size:1.08rem;line-height:1.45}
-.get strong{color:var(--gold)}
+/* Sektionen */
+.sec{padding:104px 0 0}
+.sec .caps{text-align:center;margin-bottom:14px}
+.h2{text-align:center;font-size:clamp(1.5rem,3.3vw,2.3rem);font-weight:800;letter-spacing:-.035em;margin-bottom:42px;line-height:1.18}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.get{text-align:center;background:linear-gradient(180deg,#141414,#0c0c0c);border:1px solid var(--line);border-radius:var(--r);padding:34px 24px;transition:border-color .25s,transform .25s}
+.get:hover{border-color:var(--line2);transform:translateY(-3px)}
+.get-ic{width:56px;height:56px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(246,227,168,.16),rgba(217,174,92,.04));border:1px solid var(--line2)}
+.get-ic svg{width:24px;height:24px;stroke:var(--g2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.get p{font-size:1.04rem;line-height:1.5;color:rgba(255,255,255,.78)}
+.get strong{display:block;font-size:1.12rem;color:#fff;margin-bottom:6px;font-weight:700}
 .center{text-align:center}
-.cta-row{text-align:center;padding:48px 0 0}
+.cta-row{text-align:center;padding:52px 0 0}
 
-/* Results */
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 28px}
-.case h3{text-align:center;font-weight:600;font-size:clamp(1rem,1.9vw,1.2rem);margin-bottom:12px;line-height:1.35}
-.case h3 strong{color:var(--gold);font-weight:800}
-.yt{position:relative;aspect-ratio:16/9;background:#111;border-radius:6px;overflow:hidden}
+/* Ergebnisse */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 26px}
+.case h3{text-align:center;font-weight:600;font-size:clamp(1rem,1.9vw,1.16rem);margin-bottom:14px;line-height:1.4;color:rgba(255,255,255,.85)}
+.case h3 strong{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yt{position:relative;aspect-ratio:16/9;background:#111;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.case-feat{max-width:860px;margin:0 auto 48px}
+.case-feat{max-width:880px;margin:0 auto 54px}
 .case-feat h3{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:700}
-.case-name{text-align:center;margin-top:12px;font-weight:700}
-.case-name span{color:var(--gold)}
-.tfm{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto}
-.tfm figure{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.case-feat .yt{border-color:var(--line2)}
+.case-name{text-align:center;margin-top:14px;font-weight:700}
+.case-name span{color:var(--gold);font-weight:600}
+.tfm{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
+.tfm figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.tfm .after{border-color:var(--line2);box-shadow:0 0 40px rgba(217,174,92,.14)}
 .tfm img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.tfm figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:100px}
-.tfm .after figcaption{color:var(--gold);border:1px solid var(--line)}
-.reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
-.reviews img{border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+.tfm figcaption{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(8,8,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.tfm .after figcaption{background:var(--grad);color:#141108;border:0}
+.reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.reviews img{border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.stars{text-align:center;font-size:1.3rem;letter-spacing:.18em;margin:-22px 0 34px}
 
-footer{text-align:center;color:#666;font-size:.8rem;padding:70px 20px 40px}
-footer a{color:#888;text-decoration:none;margin:0 8px}
+footer{text-align:center;color:#666;font-size:.8rem;padding:90px 20px 40px;margin-top:100px;border-top:1px solid rgba(230,196,126,.12)}
+footer a{color:#888;text-decoration:none;margin:0 8px;transition:color .2s}
+footer a:hover{color:var(--gold)}
 footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-height:1.5}
 
 @media(max-width:820px){
-  .grid3{grid-template-columns:1fr;gap:16px}
-  .grid2{grid-template-columns:1fr;gap:34px}
+  .hero{padding:118px 0 34px}
+  .grid3{grid-template-columns:1fr;gap:14px}
+  .grid2{grid-template-columns:1fr;gap:36px}
   .reviews{grid-template-columns:1fr 1fr}
-  .wrap{padding:0 14px}
-  .step .wrap{padding:0}
+  .wrap{padding:0 16px}
   .calendly-inline-widget{height:1000px}
-  .btn{padding:15px 20px}
+  .btn{padding:16px 24px}
+  .sec{padding-top:80px}
+  .stepbar{gap:10px}
 }
 
-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,7,7,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(230,196,126,.12)}
 .nav-l{display:flex;align-items:center;gap:14px;text-decoration:none}
-.nav-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;flex-shrink:0}
+.nav-logo{width:42px;height:42px;object-fit:cover;border-radius:50%;flex-shrink:0;border:1px solid var(--line2)}
 .nav-txt{display:flex;flex-direction:column;line-height:1.2}
 .nav-name{font-size:1.05rem;font-weight:800;color:#fff;letter-spacing:-.035em}
-.nav-sub{font-size:.58rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:640px){nav{padding:0 18px}.nav-name{font-size:.9rem}.nav-sub{display:none}}
-.flist{max-width:760px;margin:0 auto}
+.nav-sub{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-cta{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--gold);border:1px solid var(--line2);padding:10px 18px;border-radius:999px;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--grad);color:#141108}
+@media(max-width:640px){nav{padding:0 16px}.nav-name{font-size:.9rem}.nav-sub{display:none}.nav-cta{padding:9px 14px;font-size:.66rem}}
+.flist{max-width:780px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08)}
 .fitem{border-bottom:1px solid rgba(255,255,255,.08)}
-.fbtn{width:100%;background:none;border:none;color:#fff;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;letter-spacing:-.02em;text-align:left;padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color .2s}
+.fbtn{width:100%;background:none;border:none;color:#fff;font-family:'Inter',sans-serif;font-size:1.02rem;font-weight:600;letter-spacing:-.02em;text-align:left;padding:22px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color .2s}
 .fbtn:hover{color:var(--gold)}
-.farr{flex-shrink:0;color:var(--gold);transition:transform .3s;font-size:.9rem}
-.fitem.open .farr{transform:rotate(180deg)}
+.farr{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:transform .3s,background .3s;font-size:.85rem}
+.fitem.open .farr{transform:rotate(180deg);background:rgba(217,174,92,.12)}
 .fbody{overflow:hidden;max-height:0;transition:max-height .4s ease}
 .fitem.open .fbody{max-height:600px}
-.fbody p{font-size:.93rem;color:var(--muted);line-height:1.7;padding-bottom:22px}
+.fbody p{font-size:.95rem;color:var(--muted);line-height:1.7;padding-bottom:24px}
 .fbody p strong{color:#fff;font-weight:600}
 </style>
 </head>
@@ -117,10 +137,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
     <img class="nav-logo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="OPC Logo">
     <span class="nav-txt"><span class="nav-name">Leon Herzog</span><span class="nav-sub">Olympus Performance Coaching</span></span>
   </a>
+  <a class="nav-cta" href="#termin">Gespräch buchen</a>
 </nav>
 
 <header class="hero">
   <div class="wrap">
+    <p class="caps">Für Unternehmer &amp; Vielbeschäftigte</p>
     <h1 class="h1">Wie du als Vielbeschäftigter in <em>Bestform</em> kommst, mental auf <em>Höchstleistung</em> läufst und dein Konto davon sogar noch profitiert</h1>
     <p class="sub">Sodass du dich auf deine Arbeit konzentrierst und trotzdem das Maximum aus dir rausholst</p>
     <a href="#termin" class="btn">Ich bin bereit für meine Transformation</a>
@@ -130,7 +152,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 <!-- SCHRITT 1: VIDEO -->
 <section class="step">
   <div class="wrap narrow">
-    <div class="stepbar">Schritt 1: Schau dir das Video an</div>
+    <div class="stepbar"><span class="stepn">Schritt 1</span>Schau dir das Video an</div>
     <div class="vbox">
       <video id="vsl" src="https://pub-328a03db942d48b195c94efb6ba08d90.r2.dev/VSL_hd.mp4" autoplay muted playsinline preload="auto" controlslist="nodownload"></video>
       <button class="unmute" id="unmute" type="button" aria-label="Ton einschalten">
@@ -146,9 +168,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 <!-- SCHRITT 2: TERMIN -->
 <section class="step" id="termin" style="margin-top:14px;scroll-margin-top:80px">
   <div class="wrap narrow">
-    <div class="stepbar">Schritt 2: Buch dir dein kostenloses Gespräch</div>
     <div class="cal">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon?hide_gdpr_banner=1&amp;background_color=000000&amp;text_color=ffffff&amp;primary_color=fbd061"></div>
+      <div class="calendly-inline-widget" data-url="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon?hide_gdpr_banner=1&amp;background_color=000000&amp;text_color=ffffff&amp;primary_color=d9ae5c"></div>
     </div>
     <p class="cal-fallback">Kalender lädt nicht? <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" rel="noopener">Hier direkt Termin wählen</a></p>
   </div>
@@ -157,19 +178,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 <!-- WAS DU IM GESPRÄCH BEKOMMST -->
 <section class="sec">
   <div class="wrap">
+    <p class="caps">Kostenlos &amp; unverbindlich</p>
     <h2 class="h2">Das bekommst du im <em>kostenlosen Gespräch</em></h2>
     <div class="grid3">
       <div class="get">
         <div class="get-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-        <p><strong>Persönliche Analyse</strong> deines Alltags, um herauszufinden, was dich gerade ausbremst</p>
+        <p><strong>Persönliche Analyse</strong>Deines Alltags, um herauszufinden, was dich gerade ausbremst</p>
       </div>
       <div class="get">
         <div class="get-ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
-        <p><strong>Die Autopilot-Methode</strong>: wie System, Commitment und Accountability bei dir konkret greifen</p>
+        <p><strong>Die Autopilot-Methode</strong>Wie System, Commitment und Accountability bei dir konkret greifen</p>
       </div>
       <div class="get">
         <div class="get-ic"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg></div>
-        <p><strong>1–2 konkrete Inputs</strong>, wie du in Bestform kommst, ohne dass deine Arbeit darunter leidet</p>
+        <p><strong>1–2 konkrete Inputs</strong>Wie du in Bestform kommst, ohne dass deine Arbeit darunter leidet</p>
       </div>
     </div>
     <div class="cta-row"><a href="#termin" class="btn">Ich bin bereit für meine Transformation</a></div>
@@ -179,6 +201,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 <!-- ERGEBNISSE -->
 <section class="sec">
   <div class="wrap">
+    <p class="caps">Echte Ergebnisse</p>
     <h2 class="h2">Ergebnisse meiner <em>Kunden</em></h2>
 
     <div class="case case-feat">
@@ -204,7 +227,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 
 <section class="sec">
   <div class="wrap">
+    <p class="caps">Bewertungen</p>
     <h2 class="h2">Was meine Kunden <em>schreiben</em></h2>
+    <div class="stars gt">★★★★★</div>
     <div class="reviews">
       <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/cace214a509246efbb4ace72771a6891/original/IMG_8071.jpg" alt="Bewertung" loading="lazy">
       <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/7794211dec4841da8cd8a5bbe08c3d5e/original/IMG_8072.jpg" alt="Bewertung" loading="lazy">
@@ -216,6 +241,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 
 <section class="sec">
   <div class="wrap">
+    <p class="caps">Vorher &amp; Heute</p>
     <h2 class="h2">Meine eigene <em>Transformation</em></h2>
     <div class="tfm">
       <figure><img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/2d1d38a72d364f909a2fbac31b042cbc/original/IMG_7859.jpg" alt="Leon vorher" loading="lazy"><figcaption>Vorher</figcaption></figure>
@@ -227,6 +253,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;d
 
 <section class="sec">
   <div class="wrap">
+    <p class="caps">FAQ</p>
     <h2 class="h2">Deine <em>Fragen</em> – beantwortet</h2>
     <div class="flist">
       <div class="fitem"><button class="fbtn" onclick="fq(this)">Schaffe ich das wirklich neben meiner Arbeit?<span class="farr">↓</span></button><div class="fbody"><p><strong>Das System ist für Unternehmer und Vielbeschäftigte mit 8–16 Stunden Workload gebaut.</strong> Ernährung und Training fügen sich in deinen Alltag ein. Wer das System befolgt, spart Zeit, weil er aufhört herumzuprobieren.</p></div></div>

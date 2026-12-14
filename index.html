@@ -4,586 +4,217 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Olympus Performance Coaching – Leon Herzog</title>
+<meta name="description" content="Wie du als Vielbeschäftigter in Bestform kommst, mental auf Höchstleistung läufst und dein Konto davon sogar noch profitiert.">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-m.jpg" media="(max-width:980px)">
-<link rel="preload" as="image" href="img/hero-d.jpg" media="(min-width:981px)">
 <style>
-@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-:root {
-  --gold: #fbd061;
-  --gold-dark: #c8920a;
-  --dark: #0a0a0a;
-  --dark-2: #0e0e0e;
-  --dark-3: #151515;
-  --dark-4: #1c1c1c;
-  --dark-5: #242424;
-  --white: #fff;
-  --muted: #5a5a5a;
-  --muted-l: #8a8a8a;
-  --r: 16px;
-  --r-sm: 10px;
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/inter-latin-wght-normal.woff2) format('woff2');}
+:root{--gold:#fbd061;--gold-d:#c8920a;--bg:#000;--card:#111;--line:rgba(251,208,97,.35);--muted:#9a9a9a;--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:'Inter',sans-serif;line-height:1.5;letter-spacing:-.02em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:880px;margin:0 auto}
+.gold{color:var(--gold)}
+
+/* Header / Hero */
+.hero{text-align:center;padding:34px 0 34px}
+.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:1px solid var(--line)}
+.eyebrow{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:800;margin-bottom:16px}
+.h1{font-size:clamp(1.55rem,3.6vw,2.35rem);font-weight:800;line-height:1.22;letter-spacing:-.03em;max-width:900px;margin:0 auto 18px}
+.h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:clamp(1rem,2.1vw,1.3rem);font-weight:700;color:var(--gold);max-width:820px;margin:0 auto 26px;line-height:1.35}
+.btn{display:inline-block;background:var(--gold);color:#000;text-decoration:none;font-weight:800;font-size:clamp(.88rem,1.8vw,1.05rem);letter-spacing:.01em;text-transform:uppercase;padding:16px 28px;border-radius:12px;box-shadow:0 8px 30px rgba(251,208,97,.25);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(251,208,97,.38)}
+
+/* Step bars */
+.stepbar{background:var(--gold);color:#000;text-align:center;font-weight:800;font-size:clamp(1.05rem,2.6vw,1.7rem);padding:10px 16px;letter-spacing:-.02em}
+.step{margin-top:10px}
+
+/* Video */
+.vbox{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.unmute{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;z-index:3}
+.unmute-in{background:rgba(251,208,97,.82);color:#fff;border-radius:22px;padding:clamp(16px,3vw,34px) clamp(22px,5vw,60px);text-align:center;box-shadow:0 0 0 10px rgba(251,208,97,.25);font-weight:800;font-size:clamp(1rem,2.6vw,1.9rem);line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.35);animation:pulse 2s infinite}
+.unmute-in svg{width:clamp(40px,7vw,76px);height:auto;display:block;margin:0 auto 10px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 8px rgba(251,208,97,.22)}50%{box-shadow:0 0 0 16px rgba(251,208,97,.08)}}
+
+/* Calendly */
+.cal{background:#000;min-height:700px}
+.calendly-inline-widget{min-width:320px;height:720px}
+.cal-fallback{text-align:center;padding:16px 0 0;font-size:.85rem;color:var(--muted)}
+.cal-fallback a{color:var(--gold)}
+
+/* Section */
+.sec{padding:72px 0 0}
+.h2{text-align:center;font-size:clamp(1.45rem,3.2vw,2.1rem);font-weight:800;letter-spacing:-.03em;margin-bottom:34px;line-height:1.2}
+.h2 em{font-style:normal;color:var(--gold)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.get{text-align:center;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:30px 22px}
+.get-ic{width:54px;height:54px;border-radius:14px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:rgba(251,208,97,.1);border:1px solid var(--line)}
+.get-ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.get p{font-size:1.08rem;line-height:1.45}
+.get strong{color:var(--gold)}
+.center{text-align:center}
+.cta-row{text-align:center;padding:48px 0 0}
+
+/* Results */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 28px}
+.case h3{text-align:center;font-weight:600;font-size:clamp(1rem,1.9vw,1.2rem);margin-bottom:12px;line-height:1.35}
+.case h3 strong{color:var(--gold);font-weight:800}
+.yt{position:relative;aspect-ratio:16/9;background:#111;border-radius:6px;overflow:hidden}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.case-feat{max-width:780px;margin:0 auto 44px}
+.tfm{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto}
+.tfm figure{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.tfm img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.tfm figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:100px}
+.tfm .after figcaption{color:var(--gold);border:1px solid var(--line)}
+.reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.reviews img{border-radius:10px;border:1px solid rgba(255,255,255,.08)}
+
+footer{text-align:center;color:#666;font-size:.8rem;padding:70px 20px 40px}
+footer a{color:#888;text-decoration:none;margin:0 8px}
+footer .disc{max-width:760px;margin:16px auto 0;font-size:.7rem;color:#555;line-height:1.5}
+
+@media(max-width:820px){
+  .grid3{grid-template-columns:1fr;gap:16px}
+  .grid2{grid-template-columns:1fr;gap:34px}
+  .reviews{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 14px}
+  .step .wrap{padding:0}
+  .calendly-inline-widget{height:1000px}
+  .btn{padding:15px 20px}
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--dark);color:var(--white);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;letter-spacing:-0.03em;overflow-x:hidden;}
-img{display:block;}
-#pgbar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));width:0%;z-index:9999;border-radius:0 2px 2px 0;transition:width .1s linear;}
-.step-dots{display:flex;gap:8px;align-items:center;}
-.step-dot{width:8px;height:8px;border-radius:50%;background:#2a2a2a;transition:.3s;}
-.step-dot.active{background:var(--gold);width:24px;border-radius:5px;}
-.stepscreen{display:none;}
-.stepscreen.visible{display:block;animation:fadeIn .45s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);}
-.nav-l{display:flex;align-items:center;gap:14px;}
-.nav-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;flex-shrink:0;}
-.nav-txt{display:flex;flex-direction:column;line-height:1.2;}
-.nav-name{font-size:1.05rem;font-weight:800;color:var(--white);letter-spacing:-.035em;}
-.nav-sub{font-size:.58rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
-@media(max-width:640px){nav{padding:0 18px;}.nav-name{font-size:.9rem;}.nav-sub{display:none;}}
-.step-wrap{min-height:100vh;padding:130px 20px 100px;display:flex;align-items:flex-start;justify-content:center;position:relative;z-index:1;}
-.step-box{max-width:600px;width:100%;}
-#step1{position:relative;overflow:hidden;}
-.step1-bg{position:absolute;top:68px;right:0;bottom:0;width:62%;z-index:0;overflow:hidden;background:#0a0a0a;}
-.step1-bg picture{display:block;width:100%;height:100%;}
-.step1-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 0;filter:brightness(.8) contrast(1.04);}
-.step1-bg::after{content:'';position:absolute;inset:0;background:
-    linear-gradient(to right,#0a0a0a 0%,rgba(10,10,10,.9) 10%,rgba(10,10,10,.5) 34%,rgba(10,10,10,.08) 66%,rgba(10,10,10,0) 100%),
-    linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,0) 26%);}
-#step1 .step-wrap{max-width:1280px;margin:0 auto;padding-left:48px;padding-right:48px;justify-content:flex-start;}
-#step1 .step-box{max-width:580px;}
-.badge-hero{display:inline-flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800;border:1px solid rgba(251,208,97,.5);background:rgba(10,10,10,.55);padding:9px 20px;border-radius:100px;margin-bottom:32px;}
-#step1{letter-spacing:-.01em;}
-.h1-hero{text-wrap:balance;font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:800;line-height:1.18;letter-spacing:-.025em;margin-bottom:28px;text-shadow:0 2px 22px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.6);}
-.h1-hero em{color:var(--gold);font-style:normal;}
-.sub-hero{text-wrap:balance;font-size:1.05rem;color:#d0d0d0;line-height:1.6;letter-spacing:0;margin-bottom:60px;max-width:470px;text-shadow:0 1px 14px rgba(0,0,0,.9);}
-@media(max-width:980px){
-  #step1{padding-top:68px;}
-  .step1-bg{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:clamp(270px,86vw,440px);}
-  .step1-bg img{object-position:50% 0;filter:brightness(.88) contrast(1.04);}
-  .step1-bg::after{background:linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,.82) 16%,rgba(10,10,10,0) 52%);}
-  #step1 .step-wrap{min-height:0;padding:0 22px 110px;margin-top:-40px;justify-content:center;}
-  #step1 .step-box{text-align:center;}
-  .badge-hero{font-size:.66rem;margin-bottom:30px;}
-  .h1-hero{font-size:clamp(1.55rem,6.7vw,2.05rem);margin-bottom:26px;}
-  .sub-hero{font-size:1.02rem;margin:0 auto 64px;}
-}
-.step-question{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:20px;letter-spacing:-.02em;}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);cursor:pointer;margin-bottom:26px;transition:color .2s;}
-.back-link:hover{color:var(--gold);}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;border:1px solid rgba(251,208,97,.28);padding:7px 16px;border-radius:100px;margin-bottom:26px;}
-.step-h1{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;line-height:1.1;letter-spacing:-.045em;margin-bottom:16px;}
-.step-h1 em{color:var(--gold);font-style:normal;}
-.step-sub{font-size:.95rem;color:var(--muted-l);line-height:1.65;margin-bottom:36px;max-width:520px;}
-.shape-q{font-size:.95rem;font-weight:600;color:#ececec;margin-bottom:22px;letter-spacing:-.01em;line-height:1.5;text-shadow:0 1px 10px rgba(0,0,0,.9);}
-.shape-list{display:grid;gap:14px;text-align:left;}
-.shape-card{display:flex;align-items:center;gap:18px;width:100%;text-align:left;font:inherit;letter-spacing:inherit;color:inherit;background:rgba(21,21,21,.95);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px 20px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;-webkit-tap-highlight-color:transparent;}
-.shape-card:hover,.shape-card:active{border-color:rgba(251,208,97,.6);background:rgba(28,28,28,.97);transform:translateX(3px);}
-.shape-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.shape-ico{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:rgba(251,208,97,.08);border:1px solid rgba(251,208,97,.28);display:flex;align-items:center;justify-content:center;color:var(--gold);}
-.shape-ico svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.shape-title{flex:1;min-width:0;font-weight:600;font-size:1rem;line-height:1.4;letter-spacing:-.01em;}
-.shape-note{display:block;margin-top:4px;font-size:.8rem;font-weight:500;color:#9d9d9d;}
-.shape-arrow{margin-left:auto;padding-left:4px;color:var(--gold);font-size:1.15rem;flex-shrink:0;}
-@media(max-width:380px){.shape-card{gap:14px;padding:16px;}.shape-title{font-size:.95rem;}}
-.step-checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:34px;}
-.step-check{display:flex;align-items:center;gap:9px;font-size:.85rem;color:rgba(255,255,255,.7);font-weight:500;}
-.hck{width:18px;height:18px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.56rem;font-weight:900;color:#000;}
-.bridge-list{list-style:none;margin-bottom:32px;}
-.bridge-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);}
-.bridge-list li:last-child{border-bottom:none;}
-.bnum{width:26px;height:26px;border-radius:50%;background:var(--dark-5);border:1px solid rgba(251,208,97,.3);color:var(--gold);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.bridge-list p{font-size:.9rem;color:rgba(255,255,255,.8);line-height:1.55;}
-.bridge-list p strong{color:var(--gold);}
-.bridge-key{background:var(--dark-3);border-left:3px solid var(--gold);border-radius:8px;padding:18px 20px;margin-bottom:32px;font-size:.88rem;color:var(--white);line-height:1.6;}
-.bridge-key strong{color:var(--gold);}
-.proof-card{background:var(--dark-3);border:1px solid rgba(255,255,255,.06);border-top:2px solid var(--gold);border-radius:var(--r);padding:22px;margin-bottom:30px;}
-.proof-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px;text-align:center;}
-.proof-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:var(--r-sm);overflow:hidden;margin-bottom:16px;}
-.proof-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;}
-.proof-imgs .before{object-position:top center;filter:grayscale(.3) brightness(.85);}
-.proof-imgs .after{object-position:top center;}
-.proof-caption{text-align:center;font-size:.82rem;color:var(--muted-l);line-height:1.6;margin-bottom:16px;}
-.proof-caption strong{color:var(--white);}
-.proof-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
-.proof-note{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:.6rem;color:var(--muted-l);margin-top:4px;line-height:1.4;}
-.trust-row{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;}
-.trust-stars-gold{color:var(--gold);font-size:1.3rem;letter-spacing:2px;text-shadow:0 0 12px rgba(251,208,97,.4);}
-.trust-txt{font-size:.78rem;color:var(--muted-l);}
-.trust-txt strong{color:var(--white);}
-.trust-placeholder{font-size:.68rem;color:var(--gold-dark);font-style:italic;}
-.punlock{width:100%;background:var(--gold);color:#000;font-family:'Inter',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:-.02em;padding:17px;border:none;border-radius:var(--r-sm);cursor:pointer;position:relative;overflow:hidden;transition:background .2s,transform .1s;}
-.punlock::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-100%);animation:shim 1.8s ease infinite;}
-@keyframes shim{0%{transform:translateX(-100%);}60%,100%{transform:translateX(100%);}}
-.punlock:hover{background:#f0c040;transform:translateY(-1px);}
-.pfine{font-size:.7rem;color:var(--muted);text-align:center;margin-top:12px;}
-.pfine-yt{margin-top:6px;line-height:1.5;}
-.pfine a{color:var(--muted-l);text-decoration:underline;}
-#pop{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(14px);}
-#pop.on{display:flex;animation:fadeOv .3s ease;}
-@keyframes fadeOv{from{opacity:0;}to{opacity:1;}}
-.pbox{background:var(--dark-3);border:1px solid rgba(251,208,97,.22);border-radius:var(--r);max-width:440px;width:100%;padding:44px 36px;position:relative;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);animation:pUp .4s cubic-bezier(.34,1.56,.64,1);}
-@keyframes pUp{from{opacity:0;transform:translateY(40px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
-.pbox::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-dark));}
-.pclose{position:absolute;top:16px;right:18px;color:var(--muted);font-size:1.1rem;cursor:pointer;background:none;border:none;z-index:2;}
-.pclose:hover{color:var(--white);}
-.plock{font-size:2.2rem;display:block;margin-bottom:12px;animation:lp 2s ease infinite;}
-@keyframes lp{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
-.peye{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;display:block;}
-.ptitle{font-size:1.4rem;font-weight:800;line-height:1.2;letter-spacing:-.04em;margin-bottom:10px;}
-.ptitle em{color:var(--gold);font-style:normal;}
-.psub{font-size:.83rem;color:var(--muted-l);margin-bottom:24px;line-height:1.55;}
-.pfield{width:100%;background:var(--dark-5);border:1px solid #2a2a2a;border-radius:var(--r-sm);color:var(--white);padding:14px 16px;font-family:'Inter',sans-serif;font-size:.88rem;letter-spacing:-.02em;margin-bottom:10px;outline:none;transition:border-color .2s;}
-.pfield:focus{border-color:var(--gold);}
-.pfield::placeholder{color:#3a3a3a;}
-.pconsent{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:6px 0 16px;cursor:pointer;}
-.pconsent input{flex:0 0 auto;width:18px;height:18px;margin-top:2px;accent-color:var(--gold);cursor:pointer;}
-.pconsent span{font-size:.72rem;line-height:1.5;color:var(--muted-l);}
-.pconsent a{color:var(--gold);text-decoration:underline;}
-.pconsent.err{outline:1px solid #ff4444;outline-offset:6px;border-radius:6px;animation:shake .3s ease;}
-.perr{display:none;color:#ff6b6b;font-size:.76rem;line-height:1.4;text-align:left;margin:-6px 0 12px;}
-.perr.on{display:block;}
-@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
-.vid-wrap{background:var(--dark-2);border-top:1px solid rgba(255,255,255,.05);padding:130px 20px 72px;}
-.ctr{max-width:960px;margin:0 auto;}
-.ctr-sm{max-width:720px;margin:0 auto;}
-.vreal{width:100%;aspect-ratio:16/9;background:#000;border:3px solid rgba(251,208,97,.55);border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 0 44px rgba(251,208,97,.14),0 0 0 1px rgba(251,208,97,.08) inset;}
-.vreal iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
-.unmute-btn{position:absolute;bottom:16px;right:16px;z-index:5;background:rgba(10,10,10,.85);color:var(--gold);border:1px solid rgba(251,208,97,.5);border-radius:100px;padding:9px 16px;font-family:'Inter',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;animation:unmutePulse 2s infinite;}
-.unmute-btn:hover{background:var(--gold);color:#000;}
-@keyframes unmutePulse{0%,100%{box-shadow:0 0 0 0 rgba(251,208,97,.4);}50%{box-shadow:0 0 0 10px rgba(251,208,97,0);}}
-.vcap{text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted);}
-.vcap strong{color:var(--white);font-weight:600;}
-.slbl{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;display:block;}
-.stitle{font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:800;line-height:1.1;letter-spacing:-.04em;margin-bottom:16px;}
-.stitle em{color:var(--gold);font-style:normal;}
-.ssub{font-size:.95rem;color:var(--muted-l);max-width:540px;line-height:1.65;margin-bottom:48px;}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
-.wcard{background:var(--dark-3);padding:28px 24px;border-radius:var(--r);border:1px solid rgba(255,255,255,.05);border-top:2px solid var(--gold);transition:border-color .2s,transform .2s;}
-.wcard:hover{border-color:rgba(251,208,97,.7);transform:translateY(-3px);}
-.wnum{font-size:.6rem;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:12px;display:block;}
-.wcard h3{font-size:.92rem;font-weight:700;margin-bottom:8px;letter-spacing:-.03em;}
-.wcard p{font-size:.8rem;color:var(--muted);line-height:1.55;}
-.vcta{margin-top:40px;padding:36px 40px;background:var(--dark-3);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);border-top:2px solid var(--gold);text-align:center;}
-.vcta h3{font-size:1.3rem;font-weight:800;letter-spacing:-.04em;margin-bottom:8px;}
-.vcta p{font-size:.87rem;color:var(--muted);margin-bottom:22px;}
-.sbar{background:var(--gold);padding:28px 20px;}
-.sbar-in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
-@media(max-width:600px){.sbar-in{grid-template-columns:repeat(2,1fr);}}
-.sn{font-size:2.3rem;font-weight:900;color:#000;letter-spacing:-.05em;display:block;line-height:1;margin-bottom:3px;}
-.sl{font-size:.7rem;font-weight:600;color:rgba(0,0,0,.5);}
-.tfm-wrap{padding:80px 20px 56px;background:var(--dark-2);border-top:1px solid rgba(255,255,255,.04);}
-.tfm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;}
-@media(max-width:600px){.tfm-grid{grid-template-columns:1fr;}}
-.tcard{border-radius:var(--r);overflow:hidden;position:relative;border:2px solid rgba(251,208,97,.12);transition:border-color .25s,transform .25s;}
-.tcard:hover{border-color:rgba(251,208,97,.45);transform:translateY(-3px);}
-.tcard img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;}
-.tcard.after{border-color:rgba(251,208,97,.4);}
-.tbadge{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,transparent 100%);padding:24px 16px 16px;}
-.tlbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-l);display:block;margin-bottom:3px;}
-.tval{font-size:.88rem;font-weight:700;color:var(--white);}
-.tcard.after .tval{color:var(--gold);}
-.bonus-mini-wrap{padding:0 20px 76px;background:var(--dark-2);}
-.bonus-mini-inner{max-width:900px;margin:0 auto;}
-.bonus-mini-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px;display:block;}
-.bonus-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:840px;}
-@media(max-width:700px){.bonus-mini-grid{grid-template-columns:1fr;max-width:420px;}}
-.bonus-mini-card{background:var(--dark-3);border:1px solid rgba(251,208,97,.15);border-radius:10px;overflow:hidden;}
-.bonus-mini-frame{width:100%;aspect-ratio:16/9;background:#000;position:relative;}
-.bonus-mini-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
-.bonus-mini-info{padding:8px 10px;}
-.bonus-mini-info p{font-size:.68rem;color:var(--muted-l);font-weight:600;}
-.ctaband{background:var(--dark-3);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05);padding:68px 20px;text-align:center;}
-.ctaband h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.04em;margin-bottom:10px;}
-.ctaband h2 em{color:var(--gold);font-style:normal;}
-.ctaband p{font-size:.9rem;color:var(--muted);margin-bottom:28px;line-height:1.6;}
-.blg{display:inline-block;background:var(--gold);color:#000;font-family:'Inter',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:-.02em;padding:17px 44px;border-radius:100px;text-decoration:none;transition:background .2s,transform .1s;}
-.blg:hover{background:#f0c040;transform:translateY(-2px);}
-.bsm{display:inline-block;background:var(--gold);color:#000;font-family:'Inter',sans-serif;font-weight:700;font-size:.83rem;padding:13px 30px;border-radius:100px;text-decoration:none;transition:background .2s;}
-.bsm:hover{background:#f0c040;}
-.tsti-wrap{padding:80px 20px;background:var(--dark);}
-.vtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:48px;}
-.vtcard{background:var(--dark-3);border:2px solid rgba(251,208,97,.18);border-radius:var(--r);overflow:hidden;transition:border-color .25s,transform .25s;}
-.vtcard:hover{border-color:rgba(251,208,97,.5);transform:translateY(-3px);}
-.vtframe{width:100%;aspect-ratio:16/9;background:#000;position:relative;}
-.vtframe iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
-.vtinfo{padding:14px 18px;}
-.vtname{font-size:.82rem;font-weight:700;color:var(--gold);margin-bottom:3px;}
-.vtrole{font-size:.73rem;color:var(--muted);}
-.vtfeat{max-width:720px;margin:36px auto 0;text-align:center;}
-.vtfeat-h{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px;}
-.vtfeat-h em{color:var(--gold);font-style:normal;}
-.vtfeat-p{font-size:.92rem;color:var(--muted-l);line-height:1.6;margin:0 auto 22px;max-width:560px;}
-.vtfeat .vtcard{text-align:left;border-color:rgba(251,208,97,.4);}
-.vtfeat .vtcard:hover{transform:none;}
-.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:28px;}
-.rimg{width:100%;display:block;border:2px solid rgba(251,208,97,.18);border-radius:var(--r);transition:border-color .2s,transform .2s;}
-.rimg:hover{border-color:rgba(251,208,97,.5);transform:translateY(-2px);}
-.rstack{display:flex;flex-direction:column;gap:12px;}
-.offer-wrap{padding:80px 20px;background:var(--dark-2);border-top:1px solid rgba(255,255,255,.04);}
-.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;}
-@media(max-width:600px){.ogrid{grid-template-columns:1fr;}}
-.oitem{display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--dark-3);border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.05);transition:border-color .2s;}
-.oitem:hover{border-color:rgba(251,208,97,.18);}
-.och{flex-shrink:0;width:24px;height:24px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#000;margin-top:1px;}
-.oitem h4{font-size:.88rem;font-weight:700;margin-bottom:4px;letter-spacing:-.02em;}
-.oitem p{font-size:.8rem;color:var(--muted);line-height:1.5;}
-.faq-wrap{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding:80px 20px;}
-.flist{margin-top:44px;}
-.fitem{border-bottom:1px solid rgba(255,255,255,.06);}
-.fbtn{width:100%;background:none;border:none;color:var(--white);font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;letter-spacing:-.03em;text-align:left;padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:color .2s;}
-.fbtn:hover{color:var(--gold);}
-.farr{flex-shrink:0;color:var(--gold);transition:transform .3s;font-size:.9rem;}
-.fitem.open .farr{transform:rotate(180deg);}
-.fbody{overflow:hidden;max-height:0;transition:max-height .4s ease;}
-.fitem.open .fbody{max-height:600px;}
-.fbody p{font-size:.88rem;color:var(--muted-l);line-height:1.7;padding-bottom:22px;}
-.fbody p strong{color:var(--white);font-weight:600;}
-.fcta{padding:100px 20px;text-align:center;background:var(--dark);position:relative;overflow:hidden;}
-.fcta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(251,208,97,.05) 0%,transparent 70%);pointer-events:none;}
-.fcta h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:900;letter-spacing:-.05em;line-height:1.07;max-width:640px;margin:0 auto 18px;}
-.fcta h2 em{color:var(--gold);font-style:normal;}
-.fcta p{font-size:.92rem;color:var(--muted-l);max-width:480px;margin:0 auto 36px;line-height:1.65;}
-.ctasub{margin-top:20px;font-size:.76rem;color:#282828;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
-.ctasub span{color:var(--gold);}
-footer{background:#060606;border-top:1px solid rgba(255,255,255,.04);padding:44px 20px;text-align:center;}
-.frow{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;}
-.flogo{width:34px;height:34px;object-fit:contain;border-radius:6px;}
-.fn{font-size:.92rem;font-weight:800;color:var(--white);letter-spacing:-.02em;}
-.fb{font-size:.6rem;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
-footer p{font-size:.72rem;color:#6a6a6a;margin-top:4px;}
-footer a{color:#9a9a9a;text-decoration:none;transition:color .2s;}
-footer a:hover{color:var(--gold);}
-.flinks{display:flex;gap:20px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
-.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
-.rev.on{opacity:1;transform:translateY(0);}
-.legal-bar{position:fixed;bottom:10px;left:10px;z-index:150;display:flex;gap:6px;align-items:center;font-size:.65rem;color:#444;background:rgba(10,10,10,.65);padding:5px 10px;border-radius:20px;backdrop-filter:blur(4px);}
-.legal-bar a{color:#a8a8a8;text-decoration:none;}
-.legal-bar a:hover{color:var(--gold);}
-.legal-bar span{color:#333;}
-@media(max-width:640px){.legal-bar{font-size:.6rem;padding:4px 8px;bottom:6px;left:6px;}}
-@media(max-width:640px){.vcta{padding:28px 20px;}.step-wrap{padding:110px 18px 80px;}.pbox{padding:32px 24px;}}
-#pgbar{display:none!important}
-.unmute-btn{top:14px!important;bottom:auto!important;right:14px!important}
-.lp-hero{text-align:center;margin:0 auto 26px;max-width:760px}
-.lp-hero .step-sub{margin:0 auto}
-.lp-hero .badge{margin-bottom:18px}
-.why-grid{grid-template-columns:repeat(2,1fr)!important}
-@media(max-width:640px){.why-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
-<div id="pgbar"></div>
 
-<div class="legal-bar">
-  <a href="impressum.html" target="_blank" rel="noopener">Impressum</a>
-  <span>·</span>
-  <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>
-</div>
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="Olympus Performance Coaching">
+    <p class="eyebrow">Für ambitionierte, vielbeschäftigte Männer</p>
+    <h1 class="h1">Wie du als Vielbeschäftigter in <em>Bestform</em> kommst, mental auf <em>Höchstleistung</em> läufst und dein Konto davon sogar noch profitiert</h1>
+    <p class="sub">Sodass du dich auf deine Arbeit konzentrierst und trotzdem das Maximum aus dir rausholst</p>
+    <a href="#termin" class="btn">Ich bin bereit für meine Transformation</a>
+  </div>
+</header>
 
-<nav>
-  <div class="nav-l">
-    <img class="nav-logo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="OPC Logo">
-    <div class="nav-txt">
-      <span class="nav-name">Leon Herzog</span>
-      <span class="nav-sub">Olympus Performance Coaching</span>
+<!-- SCHRITT 1: VIDEO -->
+<section class="step">
+  <div class="wrap narrow">
+    <div class="stepbar">Schritt 1: Schau dir das Video an</div>
+    <div class="vbox">
+      <video id="vsl" src="https://pub-328a03db942d48b195c94efb6ba08d90.r2.dev/VSL_hd.mp4" autoplay muted playsinline preload="auto" controlslist="nodownload"></video>
+      <button class="unmute" id="unmute" type="button" aria-label="Ton einschalten">
+        <span class="unmute-in">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12z"/><path d="M14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+          Dein Video läuft<br>Klick für Ton
+        </span>
+      </button>
     </div>
   </div>
-</nav>
-
-<!-- ═══ POPUP — Lead-Form ═══ -->
-<div id="pop">
-  <div class="pbox">
-    <button class="pclose" onclick="closePopup()">✕</button>
-    <span class="plock">🔒</span>
-    <span class="peye">Kostenlosen Zugang sichern</span>
-    <h2 class="ptitle">Trag dich ein –<br><em>Guide startet sofort</em></h2>
-    <p class="psub">In Sekunden hast du Zugang zum kompletten System.</p>
-    <input class="pfield" type="text" id="pn" placeholder="Dein Vorname">
-    <input class="pfield" type="text" id="pi" placeholder="Dein Instagram-Name, z. B. @leonherzog.de" autocapitalize="none" autocorrect="off" spellcheck="false">
-    <input class="pfield" type="tel" id="pt" placeholder="Handynummer, z. B. 0170 1234567">
-    <input class="pfield" type="email" id="pe" placeholder="Deine E-Mail-Adresse (optional)">
-    <label class="pconsent" for="pc">
-      <input type="checkbox" id="pc">
-      <span>Ich bin einverstanden, dass Leon Herzog mich per E-Mail, Telefon/WhatsApp und Instagram zu meinem Guide und zum kostenlosen Analysegespräch kontaktiert. Jederzeit widerrufbar. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></span>
-    </label>
-    <p class="perr" id="perr" role="alert"></p>
-    <button class="punlock" onclick="unlock()">🔓 Jetzt freischalten →</button>
-    <p class="pfine">Kein Spam. Keine Verpflichtung.</p>
-    <p class="pfine pfine-yt">Mit dem Freischalten wird das Video von YouTube geladen. Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════ STEP 3 — Auflösung ═══════════════════════════════ -->
-<section class="stepscreen visible" id="step3">
-  <div class="vid-wrap">
-    <div class="ctr rev on">
-      <div class="lp-hero">
-        <span class="badge">Für ambitionierte, vielbeschäftigte Männer</span>
-        <h1 class="step-h1">Die erfolgreichsten Männer denken keine Sekunde über ihren Körper nach. <em>Und genau deshalb sind sie in Form.</em></h1>
-        <p class="step-sub">In 9 Minuten zeige ich dir die Autopilot-Methode: wie du in Bestform kommst, ohne dein Business zu vernachlässigen, und am Ende sogar mehr schaffst.</p>
-      </div>
-      <div class="vreal" id="vreal">
-        <video id="vsl" src="https://pub-328a03db942d48b195c94efb6ba08d90.r2.dev/VSL_hd.mp4" autoplay muted playsinline controls preload="auto" controlslist="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
-        <button class="unmute-btn" id="unmuteBtn" onclick="unmuteVideo()">🔇 Ton an</button>
-      </div>
-      <p class="vcap">Schau es bis zum Ende. Dort erfährst du, wie du dir <strong>deine nächsten Schritte holst – kostenlos.</strong></p>
-
-      <div style="margin-top:52px">
-        <span class="slbl">Was du im Video lernst</span>
-        <h2 class="stitle">Die Autopilot-<em>Methode</em></h2>
-        <div class="why-grid">
-          <div class="wcard"><span class="wnum">01</span><h3>System</h3><p>Ein System, das in deinen Kalender passt – statt Motivation und Disziplin jeden Tag neu.</p></div>
-          <div class="wcard"><span class="wnum">02</span><h3>Langsam steigern</h3><p>Kleine Schritte, die bleiben. Keine Radikalkur, die nach drei Wochen wieder vorbei ist.</p></div>
-          <div class="wcard"><span class="wnum">03</span><h3>Commitment</h3><p>Eine klare Entscheidung, die auch an vollen Tagen hält.</p></div>
-          <div class="wcard"><span class="wnum">04</span><h3>Accountability</h3><p>Jemand, der dranbleibt, wenn du es nicht tust. Damit es endlich automatisch läuft.</p></div>
-        </div>
-      </div>
-
-      <div class="vcta">
-        <h3>Bereit für deinen ersten Schritt?</h3>
-        <p>Hol dir im kostenlosen Gespräch 1–2 konkrete Inputs für deinen Alltag. Kein Druck, kein Pitch.</p>
-        <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-        <p style="font-size:.73rem;color:#666;margin-top:10px">Kostenlos & unverbindlich</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="sbar rev on">
-    <div class="sbar-in">
-      <div><span class="sn">6</span><span class="sl">Monate Transformation</span></div>
-      <div><span class="sn">1:1</span><span class="sl">Persönliche Betreuung</span></div>
-      <div><span class="sn">4–6</span><span class="sl">Wochen bis zu Ergebnissen</span></div>
-      <div><span class="sn">100%</span><span class="sl">Ergebnis-Garantie</span></div>
-    </div>
-  </div>
-
-  <div class="tfm-wrap">
-    <div class="ctr rev on">
-      <span class="slbl">Meine Transformation</span>
-      <h2 class="stitle">Von hier – <em>nach hier.</em></h2>
-      <p class="ssub">4 Jahre Home Workouts als Ausgangspunkt. Heute coache ich Unternehmer zur Topform. Das System funktioniert – weil ich es selbst durchlaufen habe.</p>
-      <div class="tfm-grid">
-        <div class="tcard before"><img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/2d1d38a72d364f909a2fbac31b042cbc/original/IMG_7859.jpg" alt="Leon vorher"><div class="tbadge"><span class="tlbl">Vorher · 4 Jahre Home Workouts</span><span class="tval">Vor dem System</span></div></div>
-        <div class="tcard after"><img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/8d6f68762b9e4eaea5ba8b45f1a2cd78/original/IMG_5717-2.jpg" alt="Leon jetzt"><div class="tbadge"><span class="tlbl">Jetzt · Olympus System</span><span class="tval">Nach dem System ✓</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="bonus-mini-wrap">
-    <div class="bonus-mini-inner rev on">
-      <span class="bonus-mini-lbl">Bonus (optional)</span>
-      <div class="bonus-mini-grid">
-        <div class="bonus-mini-card">
-          <div class="bonus-mini-frame"><iframe data-yt="https://www.youtube-nocookie.com/embed/lIZGyJnXM00?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
-          <div class="bonus-mini-info"><p>Testosteron-Basics</p></div>
-        </div>
-        <div class="bonus-mini-card">
-          <div class="bonus-mini-frame"><iframe data-yt="https://www.youtube-nocookie.com/embed/KjQGB_Umr8k?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
-          <div class="bonus-mini-info"><p>Schlaf-Optimierung</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="ctaband rev on">
-    <h2>Bereit deinen Körper auf das Level<br><em>deines Erfolgs zu bringen?</em></h2>
-    <p>Das Gespräch ist kostenlos, unverbindlich und dauert 20–30 Minuten.<br>Du gehst mit klaren Antworten raus – egal ob wir zusammenarbeiten oder nicht.</p>
-    <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-  </div>
-
-  <div class="tsti-wrap">
-    <div class="ctr rev on">
-      <span class="slbl">Kunden Ergebnisse</span>
-      <h2 class="stitle">Was meine Kunden <em>sagen & erreichen</em></h2>
-      <div class="vtfeat">
-        <h3 class="vtfeat-h">Statt 8 Stunden <em>jetzt 2.</em></h3>
-        <p class="vtfeat-p">Elias arbeitet seit 8 Wochen mit mir. Im Video erzählt er in seinen eigenen Worten, was sich bei Fokus, Energie und Körper verändert hat.</p>
-        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/Ef6yuCAAwxk?rel=0&modestbranding=1" title="Elias nach 8 Wochen Olympus" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Elias · 8 Wochen im Programm</p><p class="vtrole">Fokus, Energie, Körper</p></div></div>
-      </div>
-      <div class="vtgrid">
-        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/p7EGmni1VsY?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Julian Gartner</p><p class="vtrole">Founder von AutoDM</p></div></div>
-        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/mX118bB1HzU?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Kunden-Testimonial</p><p class="vtrole">Ergebnis nach 5 Monaten</p></div></div>
-      </div>
-      <div class="rev-grid">
-        <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/cace214a509246efbb4ace72771a6891/original/IMG_8071.jpg" class="rimg" alt="Bewertung">
-        <div class="rstack">
-          <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/7794211dec4841da8cd8a5bbe08c3d5e/original/IMG_8072.jpg" class="rimg" alt="Bewertung">
-          <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/26d4c87831ce4ff8a5532e02eb1b3ee3/original/IMG_8073.jpg" class="rimg" alt="Bewertung">
-        </div>
-        <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/b8ca5c795ea84fe8897a367150992127/original/IMG_8074.jpg" class="rimg" alt="Bewertung">
-      </div>
-      <div style="text-align:center;margin-top:40px" class="rev on">
-        <p style="font-size:.83rem;color:var(--muted);margin-bottom:14px">Diese Ergebnisse sind das System. Keine Ausnahmen.</p>
-        <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="bsm">Kostenloses Gespräch buchen →</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="offer-wrap">
-    <div class="ctr rev on">
-      <span class="slbl">Das Angebot</span>
-      <h2 class="stitle">Wenn wir zusammenarbeiten,<br><em>bekommst du:</em></h2>
-      <div class="ogrid">
-        <div class="oitem"><div class="och">✓</div><div><h4>Täglicher 1:1 WhatsApp-Zugang</h4><p>Du schreibst mir direkt – kein Team, kein Bot. Ich bin da und antworte so schnell es geht.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>Wöchentliche 1:1 Coaching Calls</h4><p>Progress Check, klare Aufgaben, Anpassungen. Du weißt immer wo du stehst.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>Individuelles System für deinen Alltag</h4><p>Exakt auf deinen Kalender und dein Ziel abgestimmt. Kein Standardprogramm.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>Executive Nutrition Playbook</h4><p>Restaurant, Reisen, stressige Tage – du weißt immer was du bestellst.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>Tracking Sheets & Dashboards</h4><p>Alles messbar. Fortschritt schwarz auf weiß. Jeder Schritt sichtbar.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>6-Monats-Ergebnis-Garantie</h4><p>Keine sichtbare Transformation nach 6 Monaten? Wir arbeiten kostenlos weiter bis du sie erreichst.</p></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="faq-wrap">
-    <div class="ctr-sm rev on">
-      <span class="slbl">Häufige Fragen</span>
-      <h2 class="stitle">Deine <em>Fragen</em> – beantwortet</h2>
-      <div class="flist">
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Schaffe ich das wirklich neben meinem Business?<span class="farr">↓</span></button><div class="fbody"><p><strong>Speziell für Unternehmer und Vielbeschäftigte mit 8–16 Stunden Workload gebaut.</strong> Ernährung die sich in deinen Alltag einfügt. Wer das System befolgt spart Zeit – weil er aufhört herumzuprobieren.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Ist das wieder nur ein Programm von der Stange?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Dieses System wird <strong>exakt auf deinen Kalender, dein Ziel und deinen Körpertyp abgestimmt</strong>. Täglicher 1:1 Support direkt von mir – kein Team, kein Bot, keine Automation.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Wie schnell sehe ich Ergebnisse?<span class="farr">↓</span></button><div class="fbody"><p>Meine Kunden berichten bereits <strong>nach 2 Wochen von deutlich mehr Fokus und Energie</strong>. Erste sichtbare Körperveränderungen nach 4–6 Wochen. Nach 6 Monaten wirst du dich nicht mehr wiedererkennen.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Was kostet das Coaching?<span class="farr">↓</span></button><div class="fbody"><p>Die Investition besprechen wir im kostenlosen Analysegespräch. <strong>Das Gespräch ist komplett kostenlos und unverbindlich.</strong></p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Gibt es eine Garantie?<span class="farr">↓</span></button><div class="fbody"><p>Ja. Wenn du nach 6 Monaten keine klar sichtbare Transformation erreicht hast, <strong>arbeiten wir kostenlos weiter</strong> bis du sie erreichst.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Brauche ich ein Gym oder Equipment?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Ich baue dir ein System das zu deiner Situation passt – Gym, zuhause, Hotel oder Park.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Was passiert im kostenlosen Erstgespräch?<span class="farr">↓</span></button><div class="fbody"><p>Wir schauen wo du stehst, was dich bisher aufgehalten hat und was dein schnellster Weg zum Ziel ist. <strong>Du gehst mit klaren Antworten raus – egal ob wir zusammenarbeiten oder nicht.</strong></p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Warum Leon und nicht ein anderer Coach?<span class="farr">↓</span></button><div class="fbody"><p>Meine Plätze sind bewusst begrenzt – das gibt mir die Möglichkeit, dir echte Rund-um-Betreuung zu geben. <strong>Wenn du mit mir schreibst, schreibst du mit mir – nicht mit einem Bot.</strong></p></div></div>
-      </div>
-      <div style="text-align:center;margin-top:44px">
-        <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="fcta rev on">
-    <h2>Du hast dir das letztes Jahr<br><em>schon vorgenommen.</em></h2>
-    <p>Jedes Jahr dasselbe Spiel. Januar Motivation. Februar aufgehört. Mai Panik wegen Sommer. Winter gewartet. Du stehst noch am gleichen Punkt.<br><br>Jetzt ist der richtige Zeitpunkt. Nicht nächsten Montag.</p>
-    <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-    <div class="ctasub"><span>✓</span> Kostenlos & unverbindlich &nbsp; <span>✓</span> 6-Monats-Ergebnis-Garantie</div>
-  </div>
-
-  <footer>
-    <div class="frow">
-      <img class="flogo" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/81a15c265628433e8aa47040c314dcd6/original/IMG_7558.jpg" alt="OPC">
-      <div><div class="fn">Leon Herzog</div><div class="fb">Olympus Performance Coaching</div></div>
-    </div>
-    <p><a href="https://instagram.com/leonherzog.de" target="_blank">@leonherzog.de</a></p>
-    <div class="flinks">
-      <a href="impressum.html" target="_blank">Impressum</a>
-      <a href="datenschutz.html" target="_blank">Datenschutz</a>
-    </div>
-    <p style="margin-top:14px">© 2026 Leon Herzog · Alle Rechte vorbehalten</p>
-  </footer>
 </section>
 
+<!-- SCHRITT 2: TERMIN -->
+<section class="step" id="termin" style="margin-top:14px">
+  <div class="wrap narrow">
+    <div class="stepbar">Schritt 2: Buch dir dein kostenloses Gespräch</div>
+    <div class="cal">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon?hide_gdpr_banner=1&amp;background_color=000000&amp;text_color=ffffff&amp;primary_color=fbd061"></div>
+    </div>
+    <p class="cal-fallback">Kalender lädt nicht? <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" rel="noopener">Hier direkt Termin wählen</a></p>
+  </div>
+</section>
+
+<!-- WAS DU IM GESPRÄCH BEKOMMST -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Das bekommst du im <em>kostenlosen Gespräch</em></h2>
+    <div class="grid3">
+      <div class="get">
+        <div class="get-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <p><strong>Persönliche Analyse</strong> deines Alltags, um herauszufinden, was dich gerade ausbremst</p>
+      </div>
+      <div class="get">
+        <div class="get-ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+        <p><strong>Die Autopilot-Methode</strong>: wie System, Commitment und Accountability bei dir konkret greifen</p>
+      </div>
+      <div class="get">
+        <div class="get-ic"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg></div>
+        <p><strong>1–2 konkrete Inputs</strong>, wie du in Bestform kommst, ohne dass deine Arbeit darunter leidet</p>
+      </div>
+    </div>
+    <div class="cta-row"><a href="#termin" class="btn">Ich bin bereit für meine Transformation</a></div>
+  </div>
+</section>
+
+<!-- ERGEBNISSE -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Ergebnisse meiner <em>Kunden</em></h2>
+
+    <div class="case case-feat">
+      <h3>Elias: Statt 8 Stunden <strong>jetzt 2</strong> – nach 8 Wochen</h3>
+      <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/Ef6yuCAAwxk?rel=0&amp;modestbranding=1" title="Elias nach 8 Wochen" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+
+    <div class="grid2">
+      <div class="case">
+        <h3>Julian Gartner, <strong>Founder von AutoDM</strong></h3>
+        <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/p7EGmni1VsY?rel=0&amp;modestbranding=1" title="Julian Gartner" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+      <div class="case">
+        <h3>Kunden-Testimonial: <strong>Ergebnis nach 5 Monaten</strong></h3>
+        <div class="yt"><iframe data-yt="https://www.youtube-nocookie.com/embed/mX118bB1HzU?rel=0&amp;modestbranding=1" title="Kunden-Testimonial" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <div class="cta-row"><a href="#termin" class="btn">Ich bin bereit für meine Transformation</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Was meine Kunden <em>schreiben</em></h2>
+    <div class="reviews">
+      <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/cace214a509246efbb4ace72771a6891/original/IMG_8071.jpg" alt="Bewertung" loading="lazy">
+      <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/7794211dec4841da8cd8a5bbe08c3d5e/original/IMG_8072.jpg" alt="Bewertung" loading="lazy">
+      <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/26d4c87831ce4ff8a5532e02eb1b3ee3/original/IMG_8073.jpg" alt="Bewertung" loading="lazy">
+      <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/b8ca5c795ea84fe8897a367150992127/original/IMG_8074.jpg" alt="Bewertung" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Meine eigene <em>Transformation</em></h2>
+    <div class="tfm">
+      <figure><img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/2d1d38a72d364f909a2fbac31b042cbc/original/IMG_7859.jpg" alt="Leon vorher" loading="lazy"><figcaption>Vorher</figcaption></figure>
+      <figure class="after"><img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/8d6f68762b9e4eaea5ba8b45f1a2cd78/original/IMG_5717-2.jpg" alt="Leon heute" loading="lazy"><figcaption>Heute</figcaption></figure>
+    </div>
+    <div class="cta-row"><a href="#termin" class="btn">Ich bin bereit für meine Transformation</a></div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Leon Herzog · Olympus Performance Coaching</div>
+  <div style="margin-top:10px"><a href="impressum.html" target="_blank">Impressum</a><a href="datenschutz.html" target="_blank">Datenschutz</a><a href="https://instagram.com/leonherzog.de" target="_blank" rel="noopener">Instagram</a></div>
+  <p class="disc">Diese Website ist kein Teil von Instagram, Facebook, YouTube oder Google und wird von diesen Unternehmen in keiner Weise unterstützt. Ergebnisse sind individuell und hängen von deiner Umsetzung ab.</p>
+</footer>
+
 <script>
-window.addEventListener('scroll',()=>{
-  const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
-  document.getElementById('pgbar').style.width=(h>0?s/h*100:0)+'%';
-});
-
-const content = {
-  zeit: { engpass: 'Zeit', headline: 'Muskeln aufbauen, <em>ohne deine Arbeit zu vernachlässigen</em>', sub: 'Das Video zeigt dir das Grundsystem. Wie es exakt in deinen Kalender passt, klärst du über die kostenlose Option am Ende.' },
-  prio: { engpass: 'Arbeit hat Priorität', headline: 'Deine Arbeit hat Priorität – und dein Körper <em>kommt trotzdem nicht zu kurz</em>', sub: 'Das Video zeigt dir, wie beides in einen vollen Kalender passt. Die individuelle Umsetzung klärst du über die kostenlose Option am Ende.' },
-  probiert: { engpass: 'Viel probiert, nichts bleibt', headline: 'Warum die meisten Programme bei Unternehmern <em>scheitern</em> – und was wirklich funktioniert', sub: 'Das Video zeigt dir warum. Die individuelle Umsetzung für dich klärst du über die kostenlose Option am Ende.' },
-  klarheit: { engpass: 'Klarheit/Struktur/System', headline: 'Das System zum <em>athletischen Unternehmer-Körper</em>', sub: 'Kein Rätselraten mehr. Schritt für Schritt genau das, was du tun musst — und danach über die kostenlose Option dein persönliches System.' }
-};
-let engpass = '';
-
-function selectShape(key){
-  const c = content[key];
-  if(!c) return;
-  engpass = c.engpass;
-  document.getElementById('s2-headline').innerHTML = c.headline;
-  document.getElementById('s2-sub').innerText = c.sub;
-  showStep('step2', 2);
-}
-
-function showStep(id, dotIndex){
-  document.querySelectorAll('.stepscreen').forEach(s=>s.classList.remove('visible'));
-  document.getElementById(id).classList.add('visible');
-  document.querySelectorAll('.step-dot').forEach(d=>d.classList.remove('active'));
-  document.getElementById('dot'+dotIndex).classList.add('active');
-  window.scrollTo({top:0,behavior:'instant'});
-}
-
-function openPopup(){ document.getElementById('pop').classList.add('on'); }
-function closePopup(){ document.getElementById('pop').classList.remove('on'); }
-
-/* LEAD CAPTURE — Make.com-Webhook (Szenario "Integration Webhooks, Google Sheets").
-   Sendet vorname/instagram/telefon/email/datum/quelle/einwilligung; Make schreibt alles in das Sheet "Lead landing"
-   (Spalten: Name, Email, Telefon, Datum, Quelle, Einwilligung, Instagram). Pflicht: Vorname, Instagram-Name, Handynummer
-   (muss mit 0 oder + beginnen) und das Häkchen. Die E-Mail ist optional. Der Instagram-Name wird zu "@name" normalisiert. */
-function normIg(v){
-  v = (v||'').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i,'').replace(/[?#\/].*$/,'').replace(/^@+/,'');
-  return /^[A-Za-z0-9._]{1,30}$/.test(v) ? '@'+v : '';
-}
-function unlock(){
-  document.getElementById('perr').classList.remove('on');
-  const n = document.getElementById('pn').value.trim();
-  const ig = normIg(document.getElementById('pi').value);
-  const e = document.getElementById('pe').value.trim();
-  const t = document.getElementById('pt').value.trim();
-  const c = document.getElementById('pc').checked;
-  if(!n){return sh('pn');}
-  if(!ig){
-    showErr('Bitte gib deinen Instagram-Namen an, z. B. @leonherzog.de (nur Buchstaben, Zahlen, Punkt und Unterstrich).');
-    return sh('pi');
-  }
-  if(!/^(\+|0)\d{8,15}$/.test(t.replace(/[\s().\/-]/g,''))){
-    showErr('Bitte gib deine Handynummer mit 0 am Anfang oder mit +49 ein, z. B. 0170 1234567.');
-    return sh('pt');
-  }
-  if(e && !/^\S+@\S+\.\S+$/.test(e)){
-    showErr('Bitte prüf deine E-Mail-Adresse oder lass das Feld leer.');
-    return sh('pe');
-  }
-  if(!c){
-    showErr('Bitte setz das Häkchen. Ohne dein Okay kann ich dir den Guide nicht schicken und dich nicht erreichen.');
-    const l = document.querySelector('.pconsent');
-    l.classList.add('err');
-    setTimeout(()=>l.classList.remove('err'),2500);
-    return;
-  }
-  document.getElementById('perr').classList.remove('on');
-
-  fetch('https://hook.eu1.make.com/2w6hch84a5zd4rleblkjkyhjot6y4uvi', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ vorname:n, email:e, telefon:t, instagram:ig, datum:new Date().toLocaleString('de-DE'), quelle:document.referrer||'Direkt', einwilligung:'Ja', engpass:engpass })
-  }).catch(err=>console.error('Webhook-Fehler:', err));
-
-  closePopup();
-  // mute=1 ist notwendig, damit Autoplay in JEDEM Browser garantiert direkt losläuft
-  // (unmutedes Autoplay wird von Chrome/Safari sonst oft blockiert). Ton-Button holt den Ton dann per Klick.
-  document.getElementById('vframe').src = 'https://www.youtube-nocookie.com/embed/02nBwqE5i3M?rel=0&modestbranding=1&autoplay=1&mute=1&enablejsapi=1';
-  document.querySelectorAll('iframe[data-yt]').forEach(f=>{ f.src = f.dataset.yt; });
-  showStep('step3', 3);
-}
-function unmuteVideo(){
-  const v = document.getElementById('vsl');
-  v.muted = false; v.currentTime = 0; v.play().catch(()=>{});
-  document.getElementById('unmuteBtn').style.display = 'none';
-}
-document.querySelectorAll('iframe[data-yt]').forEach(f=>{ f.src = f.dataset.yt; });
-(function(){ const v=document.getElementById('vsl'), b=document.getElementById('unmuteBtn');
-  v.addEventListener('volumechange',()=>{ if(!v.muted) b.style.display='none'; });
-  v.play().catch(()=>{}); })();
-function showErr(msg){
-  const p = document.getElementById('perr');
-  p.textContent = msg;
-  p.classList.add('on');
-}
-function sh(id){
-  const el=document.getElementById(id);
-  el.style.borderColor='#ff4444';el.style.animation='shake .3s ease';
-  setTimeout(()=>{el.style.borderColor='#2a2a2a';el.style.animation='';},1500);
-}
-function fq(btn){
-  const it=btn.closest('.fitem'),op=it.classList.contains('open');
-  document.querySelectorAll('.fitem').forEach(i=>i.classList.remove('open'));
-  if(!op)it.classList.add('open');
-}
+(function(){
+  var v=document.getElementById('vsl'), u=document.getElementById('unmute');
+  function sound(){ v.muted=false; v.currentTime=0; v.controls=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); u.style.display='none'; }
+  u.addEventListener('click',sound);
+  var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  // Testimonial-Videos laden
+  document.querySelectorAll('iframe[data-yt]').forEach(function(f){ f.src=f.dataset.yt; });
+  // Calendly einbinden
+  var s=document.createElement('script'); s.src='https://assets.calendly.com/assets/external/widget.js'; s.async=true; document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>

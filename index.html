@@ -263,6 +263,13 @@ footer a:hover{color:var(--gold);}
 .legal-bar span{color:#333;}
 @media(max-width:640px){.legal-bar{font-size:.6rem;padding:4px 8px;bottom:6px;left:6px;}}
 @media(max-width:640px){.vcta{padding:28px 20px;}.step-wrap{padding:110px 18px 80px;}.pbox{padding:32px 24px;}}
+#pgbar{display:none!important}
+.unmute-btn{top:14px!important;bottom:auto!important;right:14px!important}
+.lp-hero{text-align:center;margin:0 auto 26px;max-width:760px}
+.lp-hero .step-sub{margin:0 auto}
+.lp-hero .badge{margin-bottom:18px}
+.why-grid{grid-template-columns:repeat(2,1fr)!important}
+@media(max-width:640px){.why-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -281,11 +288,6 @@ footer a:hover{color:var(--gold);}
       <span class="nav-name">Leon Herzog</span>
       <span class="nav-sub">Olympus Performance Coaching</span>
     </div>
-  </div>
-  <div class="step-dots">
-    <div class="step-dot active" id="dot1"></div>
-    <div class="step-dot" id="dot2"></div>
-    <div class="step-dot" id="dot3"></div>
   </div>
 </nav>
 
@@ -312,106 +314,37 @@ footer a:hover{color:var(--gold);}
   </div>
 </div>
 
-<!-- ═══════════════════════════════ STEP 1 — Auswahl: Was bremst dich? ═══════════════════════════════ -->
-<section class="stepscreen visible" id="step1">
-  <div class="step1-bg">
-    <picture>
-      <source media="(max-width:980px)" srcset="img/hero-m.jpg">
-      <img src="img/hero-d.jpg" width="1600" height="900" alt="Leon Herzog am Strand" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="step-wrap">
-    <div class="step-box">
-      <span class="badge-hero">★ Kostenloser Guide</span>
-      <h1 class="h1-hero">Wie vielbeschäftigte Unternehmer trotz kaum Zeit in 6 Monaten zu ihrem <em>Traumkörper</em> kommen</h1>
-      <p class="sub-hero">Sodass du genau weißt, was zu tun ist – und mehr Zeit statt weniger hast.</p>
-      <p class="shape-q">Was trifft am ehesten auf dich zu?</p>
-      <div class="shape-list">
-        <button type="button" class="shape-card" onclick="selectShape('zeit')">
-          <span class="shape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <span class="shape-title">Mir fehlt die Zeit</span>
-          <span class="shape-arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="shape-card" onclick="selectShape('prio')">
-          <span class="shape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
-          <span class="shape-title">Meine Arbeit hat Priorität – für meinen Körper bleibt nichts übrig</span>
-          <span class="shape-arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="shape-card" onclick="selectShape('probiert')">
-          <span class="shape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>
-          <span class="shape-title">Ich habe schon viel probiert, komme aber nicht voran <span class="shape-note">(Ergebnisse bleiben nicht)</span></span>
-          <span class="shape-arrow" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="shape-card" onclick="selectShape('klarheit')">
-          <span class="shape-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span>
-          <span class="shape-title">Mir fehlt Klarheit, Struktur und System</span>
-          <span class="shape-arrow" aria-hidden="true">→</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════ STEP 2 — Bridge mit Proof + Pop-up-CTA ═══════════════════════════════ -->
-<section class="stepscreen" id="step2">
-  <div class="step-wrap">
-    <div class="step-box">
-      <span class="back-link" onclick="showStep('step1',1)">← zurück</span>
-      <span class="badge">Kostenloser Zugang</span>
-      <h1 class="step-h1" id="s2-headline">–</h1>
-      <p class="step-sub" id="s2-sub">–</p>
-
-      <div class="step-checks">
-        <div class="step-check"><div class="hck">✓</div><span>Ohne Zeit zu verlieren</span></div>
-        <div class="step-check"><div class="hck">✓</div><span>Mehr Fokus im Business</span></div>
-        <div class="step-check"><div class="hck">✓</div><span>Ohne Extremdiäten</span></div>
-      </div>
-
-      <div class="proof-card">
-        <div class="proof-lbl">Kein fremdes Model. Meine eigene Transformation.</div>
-        <div class="proof-imgs">
-          <img class="before" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/2d1d38a72d364f909a2fbac31b042cbc/original/IMG_7859.jpg" alt="Vorher">
-          <img class="after" src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/8d6f68762b9e4eaea5ba8b45f1a2cd78/original/IMG_5717-2.jpg" alt="Nachher">
-        </div>
-        <div class="proof-labels"><span>Vorher<br><small class="proof-note">(das Bild ist nach jahrelangem falschen Training entstanden)</small></span><span>Nachher</span></div>
-        <div class="trust-row">
-          <span class="trust-stars-gold">★★★★★</span>
-          <span class="trust-txt">100% 5-Sterne-Bewertungen · <a href="https://de.trustpilot.com/review/leonherzog.de" target="_blank" rel="noopener" style="color:var(--gold);">auf Trustpilot ansehen</a></span>
-        </div>
-      </div>
-
-      <button class="punlock" onclick="openPopup()">🔓 Jetzt Zugang sichern →</button>
-      <p class="pfine">Kostenlos & unverbindlich</p>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════════════════════════ STEP 3 — Auflösung ═══════════════════════════════ -->
-<section class="stepscreen" id="step3">
+<section class="stepscreen visible" id="step3">
   <div class="vid-wrap">
     <div class="ctr rev on">
+      <div class="lp-hero">
+        <span class="badge">Für ambitionierte, vielbeschäftigte Männer</span>
+        <h1 class="step-h1">Die erfolgreichsten Männer denken keine Sekunde über ihren Körper nach. <em>Und genau deshalb sind sie in Form.</em></h1>
+        <p class="step-sub">In 9 Minuten zeige ich dir die Autopilot-Methode: wie du in Bestform kommst, ohne dein Business zu vernachlässigen, und am Ende sogar mehr schaffst.</p>
+      </div>
       <div class="vreal" id="vreal">
-        <iframe id="vframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+        <video id="vsl" src="https://pub-328a03db942d48b195c94efb6ba08d90.r2.dev/VSL_hd.mp4" autoplay muted playsinline controls preload="auto" controlslist="nodownload" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
         <button class="unmute-btn" id="unmuteBtn" onclick="unmuteVideo()">🔇 Ton an</button>
       </div>
-      <p class="vcap">Schau das Video vollständig – am Ende weißt du genau wie du <strong>shredded wirst.</strong></p>
+      <p class="vcap">Schau es bis zum Ende. Dort erfährst du, wie du dir <strong>deine nächsten Schritte holst – kostenlos.</strong></p>
 
       <div style="margin-top:52px">
-        <span class="slbl">Was du bekommst</span>
-        <h2 class="stitle">Das steckt in <em>diesem Video</em></h2>
+        <span class="slbl">Was du im Video lernst</span>
+        <h2 class="stitle">Die Autopilot-<em>Methode</em></h2>
         <div class="why-grid">
-          <div class="wcard"><span class="wnum">01</span><h3>Der exakte Prozess</h3><p>Step-by-Step wie du als Unternehmer deinen Körper in 6 Monaten transformierst – ohne Zeitverlust.</p></div>
-          <div class="wcard"><span class="wnum">02</span><h3>Das bewährte System</h3><p>Derselbe Prozess den ich selbst und meine Kunden täglich nutzen. Keine Theorie – erprobte Mathematik.</p></div>
-          <div class="wcard"><span class="wnum">03</span><h3>Neue Perspektive</h3><p>Warum dein Körper kein Hindernis für dein Business ist – sondern sein wichtigstes Tool.</p></div>
-          <div class="wcard"><span class="wnum">04</span><h3>Dein nächster Schritt</h3><p>Am Ende weißt du exakt was du morgen tun musst. Kein Overthinking. Kein Rumprobieren.</p></div>
+          <div class="wcard"><span class="wnum">01</span><h3>System</h3><p>Ein System, das in deinen Kalender passt – statt Motivation und Disziplin jeden Tag neu.</p></div>
+          <div class="wcard"><span class="wnum">02</span><h3>Langsam steigern</h3><p>Kleine Schritte, die bleiben. Keine Radikalkur, die nach drei Wochen wieder vorbei ist.</p></div>
+          <div class="wcard"><span class="wnum">03</span><h3>Commitment</h3><p>Eine klare Entscheidung, die auch an vollen Tagen hält.</p></div>
+          <div class="wcard"><span class="wnum">04</span><h3>Accountability</h3><p>Jemand, der dranbleibt, wenn du es nicht tust. Damit es endlich automatisch läuft.</p></div>
         </div>
       </div>
 
       <div class="vcta">
         <h3>Bereit für deinen ersten Schritt?</h3>
-        <p>Buch dir jetzt dein kostenloses Analysegespräch – kein Druck, kein Pitch, nur Klarheit.</p>
+        <p>Hol dir im kostenlosen Gespräch 1–2 konkrete Inputs für deinen Alltag. Kein Druck, kein Pitch.</p>
         <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-        <p style="font-size:.73rem;color:#666;margin-top:10px">Kostenlos & unverbindlich · Begrenzte Plätze</p>
+        <p style="font-size:.73rem;color:#666;margin-top:10px">Kostenlos & unverbindlich</p>
       </div>
     </div>
   </div>
@@ -469,8 +402,8 @@ footer a:hover{color:var(--gold);}
         <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/Ef6yuCAAwxk?rel=0&modestbranding=1" title="Elias nach 8 Wochen Olympus" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Elias · 8 Wochen im Programm</p><p class="vtrole">Fokus, Energie, Körper</p></div></div>
       </div>
       <div class="vtgrid">
-        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/LNn2aQe1fpE?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Kunden-Testimonial #1</p><p class="vtrole">Transformation & Ergebnis</p></div></div>
-        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/mX118bB1HzU?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Kunden-Testimonial #2</p><p class="vtrole">Ergebnis nach 5 Monaten</p></div></div>
+        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/p7EGmni1VsY?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Julian Gartner</p><p class="vtrole">Founder von AutoDM</p></div></div>
+        <div class="vtcard"><div class="vtframe"><iframe data-yt="https://www.youtube-nocookie.com/embed/mX118bB1HzU?rel=0&modestbranding=1" allow="accelerometer;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="vtinfo"><p class="vtname">Kunden-Testimonial</p><p class="vtrole">Ergebnis nach 5 Monaten</p></div></div>
       </div>
       <div class="rev-grid">
         <img src="https://cdn.gamma.app/fzdmd3fmbxhw3xx/cace214a509246efbb4ace72771a6891/original/IMG_8071.jpg" class="rimg" alt="Bewertung">
@@ -494,10 +427,10 @@ footer a:hover{color:var(--gold);}
       <div class="ogrid">
         <div class="oitem"><div class="och">✓</div><div><h4>Täglicher 1:1 WhatsApp-Zugang</h4><p>Du schreibst mir direkt – kein Team, kein Bot. Ich bin da und antworte so schnell es geht.</p></div></div>
         <div class="oitem"><div class="och">✓</div><div><h4>Wöchentliche 1:1 Coaching Calls</h4><p>Progress Check, klare Aufgaben, Anpassungen. Du weißt immer wo du stehst.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>Individuelles System für deinen Alltag</h4><p>Exakt auf deinen Kalender und dein Ziel abgestimmt. Kein generischer Plan.</p></div></div>
+        <div class="oitem"><div class="och">✓</div><div><h4>Individuelles System für deinen Alltag</h4><p>Exakt auf deinen Kalender und dein Ziel abgestimmt. Kein Standardprogramm.</p></div></div>
         <div class="oitem"><div class="och">✓</div><div><h4>Executive Nutrition Playbook</h4><p>Restaurant, Reisen, stressige Tage – du weißt immer was du bestellst.</p></div></div>
         <div class="oitem"><div class="och">✓</div><div><h4>Tracking Sheets & Dashboards</h4><p>Alles messbar. Fortschritt schwarz auf weiß. Jeder Schritt sichtbar.</p></div></div>
-        <div class="oitem"><div class="och">✓</div><div><h4>6-Monats-Ergebnis-Garantie</h4><p>Keine sichtbare Transformation? Wir arbeiten kostenlos weiter bis du sie erreichst.</p></div></div>
+        <div class="oitem"><div class="och">✓</div><div><h4>6-Monats-Ergebnis-Garantie</h4><p>Keine sichtbare Transformation nach 6 Monaten? Wir arbeiten kostenlos weiter bis du sie erreichst.</p></div></div>
       </div>
     </div>
   </div>
@@ -508,7 +441,7 @@ footer a:hover{color:var(--gold);}
       <h2 class="stitle">Deine <em>Fragen</em> – beantwortet</h2>
       <div class="flist">
         <div class="fitem"><button class="fbtn" onclick="fq(this)">Schaffe ich das wirklich neben meinem Business?<span class="farr">↓</span></button><div class="fbody"><p><strong>Speziell für Unternehmer und Vielbeschäftigte mit 8–16 Stunden Workload gebaut.</strong> Ernährung die sich in deinen Alltag einfügt. Wer das System befolgt spart Zeit – weil er aufhört herumzuprobieren.</p></div></div>
-        <div class="fitem"><button class="fbtn" onclick="fq(this)">Ist das wieder nur ein Plan wie alle anderen?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Dieses System wird <strong>exakt auf deinen Kalender, dein Ziel und deinen Körpertyp abgestimmt</strong>. Täglicher 1:1 Support direkt von mir – kein Team, kein Bot, keine Automation.</p></div></div>
+        <div class="fitem"><button class="fbtn" onclick="fq(this)">Ist das wieder nur ein Programm von der Stange?<span class="farr">↓</span></button><div class="fbody"><p>Nein. Dieses System wird <strong>exakt auf deinen Kalender, dein Ziel und deinen Körpertyp abgestimmt</strong>. Täglicher 1:1 Support direkt von mir – kein Team, kein Bot, keine Automation.</p></div></div>
         <div class="fitem"><button class="fbtn" onclick="fq(this)">Wie schnell sehe ich Ergebnisse?<span class="farr">↓</span></button><div class="fbody"><p>Meine Kunden berichten bereits <strong>nach 2 Wochen von deutlich mehr Fokus und Energie</strong>. Erste sichtbare Körperveränderungen nach 4–6 Wochen. Nach 6 Monaten wirst du dich nicht mehr wiedererkennen.</p></div></div>
         <div class="fitem"><button class="fbtn" onclick="fq(this)">Was kostet das Coaching?<span class="farr">↓</span></button><div class="fbody"><p>Die Investition besprechen wir im kostenlosen Analysegespräch. <strong>Das Gespräch ist komplett kostenlos und unverbindlich.</strong></p></div></div>
         <div class="fitem"><button class="fbtn" onclick="fq(this)">Gibt es eine Garantie?<span class="farr">↓</span></button><div class="fbody"><p>Ja. Wenn du nach 6 Monaten keine klar sichtbare Transformation erreicht hast, <strong>arbeiten wir kostenlos weiter</strong> bis du sie erreichst.</p></div></div>
@@ -526,7 +459,7 @@ footer a:hover{color:var(--gold);}
     <h2>Du hast dir das letztes Jahr<br><em>schon vorgenommen.</em></h2>
     <p>Jedes Jahr dasselbe Spiel. Januar Motivation. Februar aufgehört. Mai Panik wegen Sommer. Winter gewartet. Du stehst noch am gleichen Punkt.<br><br>Jetzt ist der richtige Zeitpunkt. Nicht nächsten Montag.</p>
     <a href="https://calendly.com/elite-coaching089/kostenloses-erstgesprach-starte-deine-transfor-klon" target="_blank" class="blg">Kostenloses Analysegespräch buchen →</a>
-    <div class="ctasub"><span>✓</span> Kostenlos & unverbindlich &nbsp; <span>✓</span> 6-Monats-Ergebnis-Garantie &nbsp; <span>✓</span> Begrenzte Plätze</div>
+    <div class="ctasub"><span>✓</span> Kostenlos & unverbindlich &nbsp; <span>✓</span> 6-Monats-Ergebnis-Garantie</div>
   </div>
 
   <footer>
@@ -628,11 +561,14 @@ function unlock(){
   showStep('step3', 3);
 }
 function unmuteVideo(){
-  const iframe = document.getElementById('vframe');
-  iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}), '*');
-  iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+  const v = document.getElementById('vsl');
+  v.muted = false; v.currentTime = 0; v.play().catch(()=>{});
   document.getElementById('unmuteBtn').style.display = 'none';
 }
+document.querySelectorAll('iframe[data-yt]').forEach(f=>{ f.src = f.dataset.yt; });
+(function(){ const v=document.getElementById('vsl'), b=document.getElementById('unmuteBtn');
+  v.addEventListener('volumechange',()=>{ if(!v.muted) b.style.display='none'; });
+  v.play().catch(()=>{}); })();
 function showErr(msg){
   const p = document.getElementById('perr');
   p.textContent = msg;
